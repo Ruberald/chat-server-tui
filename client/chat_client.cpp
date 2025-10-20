@@ -6,8 +6,9 @@
 using asio::ip::tcp;
 
 ChatClient::ChatClient(asio::io_context& io_context,
-                       const tcp::resolver::results_type& endpoints)
-    : io_context_(io_context), socket_(io_context) {
+                       const tcp::resolver::results_type& endpoints,
+                       std::string username)
+    : io_context_(io_context), socket_(io_context), username_(std::move(username)) {
     connect(endpoints);
 }
 
@@ -27,8 +28,11 @@ void ChatClient::close() {
 void ChatClient::connect(const tcp::resolver::results_type& endpoints) {
     asio::async_connect(socket_, endpoints,
         [this](std::error_code ec, tcp::endpoint) {
-            if (!ec)
+            if (!ec) {
+                Message join_msg{"join", username_, ""};
+                write(join_msg.to_json());
                 do_read();
+            }
             else
                 std::cerr << "Connect failed: " << ec.message() << "\n";
         });

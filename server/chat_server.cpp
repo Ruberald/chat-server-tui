@@ -3,6 +3,8 @@
 #include <deque>
 #include <asio.hpp>
 
+#include <chat_message.hpp>
+
 using asio::ip::tcp;
 
 class ChatSession : public std::enable_shared_from_this<ChatSession> {
@@ -22,15 +24,30 @@ public:
             write_message();
     }
 
+    std::string username_;
+
 private:
     void read_message() {
         auto self(shared_from_this());
         asio::async_read_until(socket_, asio::dynamic_buffer(read_buffer_), '\n',
             [this, self](std::error_code ec, std::size_t length) {
                 if (!ec) {
-                    std::string msg(read_buffer_.substr(0, length));
+                    std::string msg_text(read_buffer_.substr(0, length));
                     read_buffer_.erase(0, length);
-                    server_.deliver(msg);
+
+                    try {
+                        Message msg = Message::from_json(msg_text);
+
+                        if (msg.type == "join") {
+                            username_ = msg.from;
+                            server_.deliver("* " + username_ + " joined the chat\n");
+                        } else if (msg.type == "message") {
+                            std::string formatted = "[" + msg.from + "]: " + msg.text + "\n";
+                            server_.deliver(formatted);
+                        }
+                    } catch (...) {
+                        std::cerr << "Invalid message format\n";
+                    }
                     read_message();
                 } else {
                     server_.leave(shared_from_this());
@@ -80,6 +97,8 @@ void ChatServer::join(std::shared_ptr<ChatSession> session) {
 }
 
 void ChatServer::leave(std::shared_ptr<ChatSession> session) {
+    if (!session->username_.empty())
+        deliver("* " + session->username_ + " left the chat\n");
     sessions_.erase(session);
     std::cout << "Client left. Active: " << sessions_.size() << "\n";
 }

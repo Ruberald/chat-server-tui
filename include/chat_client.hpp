@@ -3,10 +3,13 @@
 #include <deque>
 #include <string>
 
+#include <chat_message.hpp>
+
 class ChatClient {
 public:
     ChatClient(asio::io_context& io_context,
-               const asio::ip::tcp::resolver::results_type& endpoints);
+            const asio::ip::tcp::resolver::results_type& endpoints,
+            std::string username);
 
     void write(const std::string& msg);
     void close();
@@ -20,5 +23,6 @@ private:
     asio::ip::tcp::socket socket_;
     std::string read_buffer_;
     std::deque<std::string> write_msgs_;
+    std::string username_;
 };
 

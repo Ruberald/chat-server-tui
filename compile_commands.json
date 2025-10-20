@@ -1,0 +1,14 @@
+[
+  {
+    "directory": "/home/heinrichskies/projects/CPP/chat/build",
+    "command": "c++ -Iserver/chat_server.p -Iserver -I../server -I../include -I../subprojects/asio-1.36.0/include -fdiagnostics-color=always -D_GLIBCXX_ASSERTIONS=1 -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -std=c++20 -O0 -g -MD -MQ server/chat_server.p/main.cpp.o -MF server/chat_server.p/main.cpp.o.d -o server/chat_server.p/main.cpp.o -c ../server/main.cpp",
+    "file": "../server/main.cpp",
+    "output": "server/chat_server.p/main.cpp.o"
+  },
+  {
+    "directory": "/home/heinrichskies/projects/CPP/chat/build",
+    "command": "c++ -Iserver/chat_server.p -Iserver -I../server -I../include -I../subprojects/asio-1.36.0/include -fdiagnostics-color=always -D_GLIBCXX_ASSERTIONS=1 -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -std=c++20 -O0 -g -MD -MQ server/chat_server.p/chat_server.cpp.o -MF server/chat_server.p/chat_server.cpp.o.d -o server/chat_server.p/chat_server.cpp.o -c ../server/chat_server.cpp",
+    "file": "../server/chat_server.cpp",
+    "output": "server/chat_server.p/chat_server.cpp.o"
+  }
+]
